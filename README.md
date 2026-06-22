@@ -65,7 +65,6 @@ The physical implementation flow successfully converged with positive slack and 
 The design resulted in a positive slack of 0.805ns, meeting timing constraints.
 
 ### Power Dissipation & Consumption Breakdown
-
 | Power Component | Power (mW) | Percentage of Total |
 | :--- | :---: | :---: |
 | **Internal Power** | 10.56948 | 49.8387% |
