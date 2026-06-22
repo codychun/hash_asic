@@ -20,7 +20,7 @@ Complete GDSII Design with Seal Ring:
         * Salt injection
         * Non-linearity & reproducibility
     * Waveform analysis
-    * Pipelined data input/output verification
+    * Cadence Xcelium & SimVision
 * **Synthesis:**
     * RTL to GDSII full flow
     * Cadence Genus Synthesis Solution
