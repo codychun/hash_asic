@@ -66,7 +66,7 @@ The design resulted in a positive slack of 0.805ns, meeting timing constraints.
 
 ### Power Dissipation & Consumption Breakdown
 
-| Power Component | Power Value | Percentage of Total |
+| Power Component | Power (mW) | Percentage of Total |
 | :--- | :---: | :---: |
 | **Internal Power** | 10.56948 | 49.8387% |
 | **Switching Power** | 10.63780 | 50.1609% |
