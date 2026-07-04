@@ -5,7 +5,7 @@ We designed a specialized hardware accelerator to produce cryptographic hashing 
 
 By implementing this hashing algorithm in dedicated hardware rather than software, the secure seed/salt remains enclosed entirely within the silicon rather than exposed to system memory, ensuring enhanced security, higher throughput, and optimized power efficiency.
 
-Complete GDSII Design with Seal Ring:
+## Complete Design with Seal Ring:
 ![Complete Design](img/complete_design.png)
 
 ## Skills & Tools
@@ -63,6 +63,8 @@ The physical implementation flow successfully converged with positive slack and 
 | **Signoff Optmization** | 0.805 | 0 | 5.54 | 383 | 8,188 |
 
 The design resulted in a positive slack of 0.805ns, meeting timing constraints.
+### Innovus Summary of Flow
+![Innovus](img/timing.png)
 
 ### Power Dissipation & Consumption Breakdown
 | Power Component | Power (mW) | Percentage of Total |
@@ -72,6 +74,9 @@ The design resulted in a positive slack of 0.805ns, meeting timing constraints.
 | **Dynamic Power (Total)** | 21.20728 | 99.9996% |
 | **Leakage (Static) Power** | 0.00008 | 0.0004% |
 | **Total Core Power** | 21.20736 | 100.0% |
+
+### Power Report
+![Voltus Power Report](img/power_report.png)
 
 ## Architecture & Core Design
 The ASIC processes a 32-bit input message streaming in one byte at a time to generate a secure 32-bit output hash digest. 
@@ -92,6 +97,10 @@ The internal architecture relies on a FSM controlled natively by counter values 
 
 ![FSM](img/fsm.png)
 
+### Architecture Block Diagram 
+![Block Diagram 1](img/datapath_1.png)
+![Block Diagram 2](img/datapath_2.png)
+
 ## Verification & Testbench Strategy
 * **Pipelined Input/Output Validation:** 
 Verified that byte-by-byte data loading/unloading over multiple cycles correctly assembled into the internal 32-bit registers without losing synchronization.
@@ -101,6 +110,15 @@ Monitored individual state transitions to ensure that operations (such as salt i
 Designed specific data inputs to trigger and test every conditional edge in the FSM transition path, resulting in 100% FSM code coverage.
 * **Non-linearity & Reproducibility:** 
 Verified that the same input data created the same output hash digest, and that similar input data produces unique and uncorrelated hash digest.
+
+### Example of Waveform Analysis: Input Pipeline
+![Input Pipleine Verification](img/pipeline_wave.png)
+
+### Summary of Code Coverage
+![Code Coverage](img/code_coverage.png)
+
+### Automatic Test Pattern Generation
+![ATPG](img/atpg.png)
 
 ## Physical Design & Implementation Flow
 The project was brought from RTL to a tape-out ready layout using a standard industry-grade EDA toolchain:
@@ -114,10 +132,24 @@ The project was brought from RTL to a tape-out ready layout using a standard ind
     * **Dummy Oxide Diffusion:** Utilized Shallow Trench Isolation (STI) dummy structures to normalize wafer etch rates and eliminate mechanical stress variances.
     * **DRC / LVS:** Successfully passed sign-off Design Rule Checking (DRC) using Cadence Virtuoso PVS.
 
+### GDSII
+![GDSII](img/gdsii.png)
+
+## Limitations
+I recognize that the test bench was not as robust as is expected in industry. This is because we relied on visual analysis of waves, and human identification of edge cases for verification. In the future, I would implement:
+* SystemVerilog Assertions (SVA) to automatically flag errors
+* UVM for modularity and randomization of test cases
+
+I would also include covergroups to ensure functional coverage. We could not feasibly verify that our architecture does not repeat the same hash digest output for two different input streams.
+
+Additionally, our design outputs a 1-to-1 hash digest (32-bit input, 32-bit ouput). To vary the input size that our chip can operate at, we would need to implement circuitry to select a fixed-ssize output.
+
 ## Group Members & Credits
 * Cody Chun
 * Ian Setia 
 * Michael Yang
 * Andrew Linares
+
+We designed the high-level architecture as a group, meeting initially to plan the architecture and delegate tasks. I took ownership of the verification test bench. I also ran the scripts for synthesis, code coverage, place and route, and sign-off in the Cadence EDA Suite. As a team, we did the I/O floorplanning, power analysis, and checks (DRC, Antenna, Wirebonding).
 
 Dr. Matthew Morrison provided necessary scripts for automating synthesis, code coverage, place and route, and sign-off, and coordinated our shuttle tapeout.
